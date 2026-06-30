@@ -30,4 +30,4 @@ Python, Flask, PostgreSQL, psycopg2, HTML/CSS
 Demo login: manager / manager123
 
 ## Author
-Malaika Fatima — group project, database administration coursework
+Malaika Fatima — database administration coursework
