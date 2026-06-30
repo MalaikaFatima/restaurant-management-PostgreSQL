@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h2>Menu</h2>
+  <div style="display:flex;gap:.7rem">
+    <button class="add-cust-btn" style="padding:8px 16px;font-size:.9rem" onclick="toggleItemModal()">+ Add Item</button>
+  </div>
+</div>
+
+{% set categories = items | map(attribute='category') | unique | list %}
+{% for cat in categories %}
+<div class="cat-block">
+  <div class="cat-label">{{ cat }}</div>
+  <div class="menu-row">
+    {% for item in items if item.category == cat %}
+    <div class="menu-card">
+      <div class="menu-card-name">{{ item.item_name }}</div>
+      <div class="menu-card-price">PKR {{ "%.0f"|format(item.price) }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+
+
+<!-- Add Menu Item Modal -->
+<div class="modal-overlay" id="itemModal" style="display:none" onclick="closeItemModal(event)">
+  <div class="modal-box">
+    <h3>New Menu Item</h3>
+    <form method="POST" action="{{ url_for('add_menu_item') }}">
+      <div class="form-group">
+        <label>Item Name *</label>
+        <input type="text" name="item_name" placeholder="e.g. Seekh Kabab" required />
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select name="category" required>
+          <option value="">Select category</option>
+          <option>Main Course</option>
+          <option>Fast Food</option>
+          <option>Drinks</option>
+          <option>Bread</option>
+          <option>Dessert</option>
+          <option>Starter</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Price (PKR) *</label>
+        <input type="number" name="price" min="1" step="0.01" placeholder="e.g. 350" required />
+      </div>
+      <div style="display:flex;gap:.8rem;margin-top:.5rem">
+        <button type="submit" class="btn-primary">Save Item</button>
+        <button type="button" class="btn-secondary" onclick="toggleItemModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function toggleItemModal() {
+  const m = document.getElementById('itemModal');
+  m.style.display = m.style.display === 'none' ? 'flex' : 'none';
+}
+function closeItemModal(e) {
+  if (e.target.id === 'itemModal') toggleItemModal();
+}
+</script>
+
+{% endblock %}

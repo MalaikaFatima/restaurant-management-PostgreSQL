@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h2>All Orders</h2>
+  <div style="display:flex;gap:.7rem">
+    <a href="{{ url_for('audit_log') }}" class="btn-secondary">Audit Log</a>
+    <a href="{{ url_for('place_order') }}" class="btn-primary">+ New Order</a>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Customer</th>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Total (PKR)</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td>{{ o.order_id }}</td>
+        <td>{{ o.customer_name }}</td>
+        <td>{{ o.item_name }}</td>
+        <td>{{ o.quantity }}</td>
+        <td><strong>{{ "%.0f"|format(o.total_amount) }}</strong></td>
+        <td><span class="badge badge-{{ o.status }}">{{ o.status }}</span></td>
+        <td>{{ o.order_date.strftime('%d %b %Y %H:%M') }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('delete_order', order_id=o.order_id) }}"
+                onsubmit="return confirm('Order #{{ o.order_id }} are you sure?')">
+            <button type="submit" class="btn-del">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" style="text-align:center;color:#888">no order.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

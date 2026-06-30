@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h2>🛒 Place New Order</h2>
+</div>
+
+<div class="form-card">
+  <form method="POST">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Customer
+          <button type="button" class="add-cust-btn" onclick="toggleModal()">+ New Customer</button>
+        </label>
+        <select name="customer_id" required>
+          <option value="">Select customer</option>
+          {% for c in customers %}
+          <option value="{{ c.customer_id }}">{{ c.name }} — {{ c.phone }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Employee (Cashier)</label>
+        <select name="employee_id" required>
+          <option value="">Select employee</option>
+          {% for e in employees %}
+          <option value="{{ e.employee_id }}">{{ e.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Menu Item</label>
+        <select name="item_id" required>
+          <option value="">Select item</option>
+          {% for i in items %}
+          <option value="{{ i.item_id }}">{{ i.item_name }} — PKR {{ "%.0f"|format(i.price) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" max="20" value="1" required />
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary">✓ Confirm Order</button>
+    <a href="{{ url_for('orders') }}" class="btn-secondary">Cancel</a>
+  </form>
+</div>
+
+<!-- Add New Customer Modal -->
+<div class="modal-overlay" id="modal" style="display:none" onclick="closeModal(event)">
+  <div class="modal-box">
+    <h3>New Customer</h3>
+    <form method="POST" action="{{ url_for('add_customer') }}">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" placeholder="e.g. Ahmed Ali" required />
+      </div>
+      <div class="form-group">
+        <label>Phone *</label>
+        <input type="text" name="phone" placeholder="e.g. 03001234567" required />
+      </div>
+      <div class="form-group">
+        <label>Email (optional)</label>
+        <input type="email" name="email" placeholder="e.g. ahmed@mail.com" />
+      </div>
+      <div style="display:flex;gap:.8rem;margin-top:.5rem">
+        <button type="submit" class="btn-primary">Save Customer</button>
+        <button type="button" class="btn-secondary" onclick="toggleModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function toggleModal() {
+  const m = document.getElementById('modal');
+  m.style.display = m.style.display === 'none' ? 'flex' : 'none';
+}
+function closeModal(e) {
+  if (e.target.id === 'modal') toggleModal();
+}
+</script>
+
+{% endblock %}
